@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "misw4412-agente"
+version = "0.1.0"
+description = "Agente MISW4412 — CLI + LangGraph + MCP"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+agente = "cli.main:cli"
+
+[tool.setuptools]
+packages = ["cli", "agent", "agent.memory", "agent.reasoning", "mcp_server", "observability", "agente2", "agente2.graph", "agente2.db"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+# --strict-markers: un marcador mal escrito falla en vez de saltarse.
+addopts = "--strict-markers"
+markers = [
+    "semana1: ambiente, CLI y configuración",
+    "semana2: herramientas, grafo del agente y servidor MCP",
+    "semana3: observabilidad con LangSmith (requiere credenciales)",
+    "semana4: memoria de corto y largo plazo",
+    "semana5: descomposición de tareas (ReAct / Plan-and-Execute)",
+]

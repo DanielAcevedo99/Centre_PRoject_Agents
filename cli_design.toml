@@ -1,0 +1,24 @@
+# Diseño del CLI. Todos los campos son opcionales.
+
+[banner]
+# Titulo corto: se dibuja como ASCII art.
+title = "Centro Proyectos"
+subtitle = "Evaluacion de Convocatorias y Conformacion de Equipos · Uni Alpes"
+# Fuentes legibles: small, standard, slant, big, block.
+font = "small"
+
+[colors]
+primary = "bright_blue"
+accent  = "blue"
+agent   = "bright_cyan"
+error   = "red"
+warning = "yellow"
+dim     = "dim"
+
+[prompt]
+symbol = "equipo ❯ "
+
+[display]
+show_banner     = true
+show_tool_calls = true
+agent_title     = "analista"

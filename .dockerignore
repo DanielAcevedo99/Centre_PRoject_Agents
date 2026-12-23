@@ -1,0 +1,30 @@
+# Credenciales y entornos locales
+.env
+.venv/
+venv/
+
+# Git y build
+.git/
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info
+
+# No se usa en runtime
+notebooks/
+tests/
+_to_delete
+_gitlocks
+checkpoints.sqlite
+*.sqlite3
+data/
+
+# CI y empaquetado
+.github
+docker-compose.yml
+*.png
+
+# Base del agente 2: se genera en el build
+agente2/data/

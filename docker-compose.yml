@@ -1,0 +1,63 @@
+# API, agente 1 y agente 2. Ollama corre en el host. No requiere .env.
+
+services:
+  api:
+    image: "julianmora27/misw4412-api-empresarial:latest"
+    ports:
+      - "8080:8080"
+
+  agente2:
+    image: "dfacevedo/agente2-triage:2026-20"
+    build:
+      context: .
+      dockerfile: Dockerfile.agente2
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=qwen2.5:3b
+      - OLLAMA_NUM_CTX=8192
+      - MAX_CICLOS_REFLEXION=2
+      # LangSmith desde el .env si existe; sin el, tracing apagado.
+      - LANGCHAIN_TRACING_V2=${LANGCHAIN_TRACING_V2:-false}
+      - LANGCHAIN_API_KEY=${LANGCHAIN_API_KEY:-}
+      - LANGCHAIN_PROJECT=${LANGCHAIN_PROJECT:-misw4412-grupo48}
+    # Solo para probar con curl; el agente 1 usa http://agente2:8001.
+    ports:
+      - "8001:8001"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  agente:
+    image: "dfacevedo/agente-centro:2026-20"
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - API_BASE_URL=http://api:8080
+      - AGENTE2_URL=http://agente2:8001
+      - CASO_NEGOCIO=centro_proyectos
+      - GRUPO=48
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=qwen2.5:3b
+      - OLLAMA_NUM_CTX=8192
+      - RAG_BASE_URL=http://34.71.149.196:8000/api/v1
+      - RAG_EMAIL=grupo48_centroproyectos@uniandes.edu.co
+      - RAG_PASSWORD=centroproyectos569
+      - RAG_COLLECTION=centro_proyectos
+      - LANGCHAIN_TRACING_V2=${LANGCHAIN_TRACING_V2:-false}
+      - LANGCHAIN_API_KEY=${LANGCHAIN_API_KEY:-}
+      - LANGCHAIN_PROJECT=${LANGCHAIN_PROJECT:-misw4412-grupo48}
+    stdin_open: true
+    tty: true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Memoria y casos_escalados persisten en /app/data.
+    volumes:
+      - agente-data:/app/data
+    depends_on:
+      api:
+        condition: service_started
+      agente2:
+        condition: service_healthy
+
+volumes:
+  agente-data:

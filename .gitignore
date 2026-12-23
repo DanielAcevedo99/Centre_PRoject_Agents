@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+checkpoints.sqlite
+*.sqlite3
+.langgraph_api/
+_gitlocks/
+_to_delete/
+data/
